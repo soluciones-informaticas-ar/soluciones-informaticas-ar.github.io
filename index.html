@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Informáticas S.A. | Soporte Técnico Profesional</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0044cc;
+            --secondary: #00d2ff;
+            --bg-dark: #0a0f1d;
+            --bg-card: #131b2e;
+            --bg-card-hover: #1c2842;
+            --text-main: #f0f4f8;
+            --text-muted: #94a3b8;
+            --accent-green: #25D366;
+            --accent-glow: rgba(0, 102, 255, 0.25);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAV */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 15, 29, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 255, 0.5);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 9rem 2rem 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            color: var(--accent-green);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, #ffffff 40%, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* BOTÓN DE WHATSAPP MEJORADO (TEXTO NEGRO Y LEGBILIDAD ALTA) */
+        .btn-primary {
+            background: var(--accent-green);
+            color: #000000;
+            padding: 0.9rem 1.8rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-primary i {
+            color: #000000;
+            font-size: 1.2rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #20bd5a;
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+            color: #000000;
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 0.9rem 1.8rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--secondary);
+        }
+
+        /* SECTION TILES & CARDS */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* MODALIDAD ATENCION SECTION */
+        .modality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .modality-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .modality-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .modality-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modality-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modality-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .modality-list {
+            list-style: none;
+        }
+
+        .modality-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .modality-list i {
+            color: var(--secondary);
+        }
+
+        /* SERVICES SECTION */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 2rem;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card.highlight {
+            border: 1px solid var(--primary);
+            background: linear-gradient(180deg, var(--bg-card) 0%, rgba(0, 102, 255, 0.08) 100%);
+        }
+
+        .service-card.highlight::before {
+            content: 'DESTACADO';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 4px 30px;
+            transform: rotate(45deg);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .price-tag {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* ANYDESK EXPLANATION SECTION */
+        .remote-box {
+            background: linear-gradient(135deg, rgba(19, 27, 46, 0.9), rgba(10, 15, 29, 0.9));
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .remote-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .anydesk-logo-box {
+            background: #ef4444;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .step-num {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .btn-download {
+            background: #ef4444;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-download:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            font-size: 0.88rem;
+            color: var(--secondary);
+        }
+
+        /* NOTICE BOX (ASESORAMIENTO) */
+        .notice-banner {
+            background: rgba(0, 102, 255, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #050811;
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 2rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+
+        .footer-col p, .footer-col li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            list-style: none;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* FLOATING WHATSAPP BUTTON */
+        .btn-float-wp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--accent-green);
+            color: #000000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-float-wp:hover {
+            transform: scale(1.1);
+            color: #000000;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 7rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .remote-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-microchip"></i></div>
+                <span>Soluciones Informáticas S.A.</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#remoto">Soporte Remoto</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20hacer%20una%20consulta%20técnica" target="_blank" class="btn-header">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-text">
+            <div class="badge-status">
+                <span class="pulse-dot"></span> Atención Abierta | 12:00 a 19:00 hs
+            </div>
+            <h1 class="hero-title">Soporte Técnico Informático Profesional</h1>
+            <p class="hero-subtitle">
+                Reparación, mantenimiento y optimización de equipos. Te ayudamos de forma <strong>Presencial en Castelar / Zona Oeste</strong> o <strong>Remota al instante desde cualquier lugar</strong>.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/541137799179?text=Hola,%20necesito%20presupuesto%20para..." target="_blank" class="btn-primary">
+                    <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+                </a>
+                <a href="#servicios" class="btn-secondary">
+                    <i class="fa-solid fa-list-check"></i> Ver Servicios
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALIDADES DE ATENCION -->
+    <section id="modalidades" class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">¿Cómo Trabajamos?</h2>
+            <p class="section-desc">Diseñado para que recibas la mejor solución sin complicaciones, de la forma que te sea más cómoda.</p>
+        </div>
+
+        <div class="modality-grid">
+            <!-- PRESENCIAL -->
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fa-solid fa-house-laptop"></i></div>
+                <h3>Atención Presencial</h3>
+                <p>Ideal para problemas mecánicos de hardware, armados de PC, limpieza interna profunda e instalación de cámaras.</p>
+                <ul class="modality-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Zona Castelar, Morón y Zona Oeste</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Diagnóstico en taller o a domicilio</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Mantenimiento físico y térmico</li>
+                </ul>
+            </div>
+
+            <!-- REMOTA -->
+            <div class="modality-card">
+                <div class="modality-icon"><i class="fa-solid fa-wifi"></i></div>
+                <h3>Atención Remota (100% Online)</h3>
+                <p><strong>¿Qué es?</strong> Nos conectamos a tu computadora a través de Internet. Podés ver todo lo que hacemos en tu pantalla en tiempo real. ¡Rápido, cómodo y sin moverte de tu casa!</p>
+                <ul class="modality-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Solución inmediata a problemas de software</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Eliminación de virus y optimización</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Sin importar en qué ciudad o país estés</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section-container">
+        <div class="section-header">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-desc">Soluciones integrales para particulares, profesionales y PyMEs.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- SERVICE 1 -->
+            <div class="service-card highlight">
+                <div class="service-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                <h3>Formateo e Instalación de SO</h3>
+                <p>Instalación limpia de Windows o Linux, instalación de drivers oficiales y programas esenciales para dejar tu equipo como nuevo.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Formateo" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 2 -->
+            <div class="service-card highlight">
+                <div class="service-icon"><i class="fa-solid fa-sliders"></i></div>
+                <h3>Configuración y Optimización</h3>
+                <p>Mejoramos la velocidad de tu equipo, eliminamos programas basura, lentitud al encender y configuramos tus controladores al máximo rendimiento.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Optimización" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 3 -->
+            <div class="service-card highlight">
+                <div class="service-icon"><i class="fa-solid fa-computer"></i></div>
+                <h3>Armado y Actualización de PC</h3>
+                <p>Asesoramiento en componentes, ensamblado profesional de PC Gamer o de Oficina, cambio de discos SSD y aumento de memoria RAM.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Armado%20de%20PC" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 4 -->
+            <div class="service-card highlight">
+                <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                <h3>Instalación de Cámaras</h3>
+                <p>Montaje y configuración de sistemas de videovigilancia y cámaras de seguridad para hogares y negocios con acceso desde tu celular.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Cámaras" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 5 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                <h3>Eliminación de Virus y Malware</h3>
+                <p>Limpieza profunda de programas maliciosos, publicidad molesta, spyware y protección antivirus activa.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Limpieza%20de%20Virus" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 6 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-fan"></i></div>
+                <h3>Mantenimiento y Pasta Térmica</h3>
+                <p>Limpieza interior de gabinete o notebook, eliminación de polvo acumulado y cambio de pasta térmica en microprocesador para evitar sobrecalentamiento.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Mantenimiento" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 7 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-floppy-disk"></i></div>
+                <h3>Copia de Seguridad (Backups)</h3>
+                <p>Resguardo seguro de tus documentos importantes, fotos y archivos personales antes de cualquier intervención o reparación.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Backups" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- SERVICE 8 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-print"></i></div>
+                <h3>Impresoras y Periféricos</h3>
+                <p>Instalación de controladores, configuración de impresoras Wi-Fi/Red y ajuste de dispositivos externos.</p>
+                <div class="service-footer">
+                    <span class="price-tag">Consultar precio</span>
+                    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20precio%20por%20Impresoras" target="_blank" style="color: var(--secondary); text-decoration: none;"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTICE BANNER -->
+        <div class="notice-banner">
+            <div>
+                <h4 style="font-size: 1.1rem; margin-bottom: 0.3rem;"><i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Consultas Generales 100% Gratuitas</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Las consultas previas no tienen costo. Tené en cuenta que las capacitaciones o clases de asesoramiento personalizado (uso de Word, emails, celulares, etc.) sí cuentan con una tarifa por tiempo de soporte.</p>
+            </div>
+            <a href="https://wa.me/541137799179?text=Hola,%20tengo%20una%20consulta" target="_blank" class="btn-secondary" style="white-space: nowrap;">
+                Realizar Consulta
+            </a>
+        </div>
+    </section>
+
+    <!-- ANYDESK / SOPORTE REMOTO EXPLANATION -->
+    <section id="remoto" class="section-container" style="padding-top: 0;">
+        <div class="remote-box">
+            <div class="remote-header">
+                <div class="anydesk-logo-box"><i class="fa-solid fa-desktop"></i></div>
+                <div>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Soporte Remoto con AnyDesk</h2>
+                    <p style="color: var(--text-muted);">¿Qué es AnyDesk? Es un programa ligero y seguro que nos permite manejar tu computadora a distancia como si estuviéramos sentados frente a ella.</p>
+                </div>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-item">
+                    <span class="step-num">1</span>
+                    <h4 style="margin-bottom: 0.5rem; margin-top: 0.5rem;">Descargá AnyDesk</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Hacé clic en el botón de descarga oficial. No requiere instalación compleja.</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">2</span>
+                    <h4 style="margin-bottom: 0.5rem; margin-top: 0.5rem;">Abrí el programa</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Verás un número de 9 dígitos en pantalla llamado "Su Puesto" o "ID".</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">3</span>
+                    <h4 style="margin-bottom: 0.5rem; margin-top: 0.5rem;">Envianos tu ID</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Compartinos ese número por WhatsApp para iniciar la conexión.</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-num">4</span>
+                    <h4 style="margin-bottom: 0.5rem; margin-top: 0.5rem;">Aceptá el acceso</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Tocá "Aceptar" en la pantalla ¡y listo! Empezamos a solucionar tu equipo.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://anydesk.com/es/downloads/thank-you?dv=win_exe" target="_blank" class="btn-download">
+                    <i class="fa-solid fa-download"></i> Descargar AnyDesk para Windows
+                </a>
+            </div>
+
+            <div class="security-badge">
+                <i class="fa-solid fa-shield-halved" style="font-size: 1.5rem;"></i>
+                <div>
+                    <strong>100% Seguro y Privado:</strong> Nadie puede conectarse a tu computadora sin tu permiso explícito. Vos tenés el control total en todo momento y podés cerrar la conexión cuando lo desees.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACTO -->
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <div class="logo-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <span>Soluciones Informáticas S.A.</span>
+                </div>
+                <p>Servicio técnico profesional de computadoras, redes y videovigilancia. Respuestas rápidas y soluciones eficientes.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Información de Contacto</h4>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot" style="color: var(--secondary); margin-right: 8px;"></i> Castelar, Buenos Aires (Zona Oeste)</li>
+                    <li><i class="fa-solid fa-clock" style="color: var(--secondary); margin-right: 8px;"></i> Atención: 12:00 a 19:00 hs</li>
+                    <li><i class="fa-brands fa-whatsapp" style="color: var(--accent-green); margin-right: 8px;"></i> <a href="https://wa.me/541137799179">+54 11 3779-9179</a></li>
+                    <li><i class="fa-solid fa-envelope" style="color: var(--secondary); margin-right: 8px;"></i> <a href="mailto:sol.informaticas.sa@gmail.com">sol.informaticas.sa@gmail.com</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Atención Directa</h4>
+                <p>¿Tenés alguna duda o querés consultar un presupuesto?</p>
+                <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20consultar%20algunos%20precios" target="_blank" class="btn-primary" style="display: inline-flex; width: auto; margin-top: 0.5rem;">
+                    <i class="fa-brands fa-whatsapp"></i> Mandar mensaje
+                </a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Soluciones Informáticas S.A. Todos los derechos reservados. | Castelar, Buenos Aires.
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/541137799179?text=Hola,%20quisiera%20hacer%20una%20consulta%20técnica" class="btn-float-wp" target="_blank" title="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
